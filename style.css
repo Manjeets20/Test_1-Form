@@ -1,122 +1,180 @@
+/* ===========================================
+   GLOBAL PAGE STYLING
+   =========================================== */
+* {
+  box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
-    background-color: #f4f4f4;
-    line-height: 1.3;
-    margin: 0;
-    padding: 0;
-
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    /* keeps footer at bottom */
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url('photo1BG.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  backdrop-filter: blur(5px);
 }
 
+/* Shared container for layout */
+.container {
+  width: 100%;           /* Wider layout */
+  max-width: 2000px;    /* More space on desktop */
+  margin: 20px auto;
+}
+
+/* Shared styling for header, form, and footer */
+header, form, footer {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  color: #f5f5f5;
+  backdrop-filter: blur(10px);
+}
+
+/* ===========================================
+   HEADER
+   =========================================== */
 header {
-    background-color: #1a237e;
-    color: #ffb300;
-    padding: 1rem 0;
-    margin: 10px;
-    font-weight: bold;
-    text-align: center;
-    border-radius: 30px;
+  text-align: center;
+  background-color: rgba(26, 35, 126, 0.85);
+  color: #ffd369;
 }
 
+/* ===========================================
+   FORM
+   =========================================== */
 form {
-    background-color: #fff;
-    margin: 10px;
-    border-radius: 30px;
-    padding: 20px;
-    flex: 1;
-    /* expands form so footer stays bottom */
+  display: flex;
+  flex-direction: column;
 }
 
 .form-control {
-    text-align: left;
-    margin-bottom: 20px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
 }
 
-.form-control label {
-    display: block;
-    margin-bottom: 10px;
-    font-weight: 600;
-    color: #1a237e;
+label {
+  font-weight: bold;
+  margin-top: 10px;
 }
 
-.form-control input,
-.form-control select,
-.form-control textarea {
-    border: 1px solid #bdbdbd;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 1rem;
-    padding: 10px;
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    background-color: #fafafa;
-    color: #333;
-}
-
-/* Responsive textarea */
+/* Inputs, dropdowns, and textarea */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
 textarea {
-    min-height: 100px;
-    resize: vertical;
-    /* user can resize up/down */
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 5px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #1a237e;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, outline 0.3s ease;
 }
 
-/* Button Styling */
+/* Dropdown options */
+select option {
+  background-color: #ffffff;
+  color: #1a237e;
+}
+
+/* Focus effect */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #ffd369;
+  background-color: rgba(255, 255, 255, 1);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ===========================================
+   RADIO & CHECKBOX GROUPS
+   =========================================== */
+fieldset {
+  border: none;
+  padding: 0;
+}
+
+legend {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+fieldset label {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 15px;
+}
+
+/* ===========================================
+   BUTTON STYLING
+   =========================================== */
 button {
-    background-color: #1a237e;
-    color: #ffb300;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 20px;
-    font-size: 1rem;
-    cursor: pointer; /* Shows pointer cursor on hover, focus, and active states */
-    transition: all 0.2s;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #ffd369;
+  color: #1a237e;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 button:hover {
-    background-color: #3949ab;
-    /* No need to set cursor: pointer here, as it's already set above */
-    transform: translateY(-3px);
-    box-shadow: 0px 8px 15px rgba(57, 73, 171, 0.3);
-    /* 0px: no horizontal shift
-       8px: shadow is 8px below the button
-       15px: blur radius for softness
-       rgba(57, 73, 171, 0.3): indigo color, 30% opacity */
+  background-color: #ffb703;
+  transform: scale(1.05);
 }
 
-button:active {
-    cursor: pointer;
-    scale: 0.95;
-    /* Resets shadow when button is pressed */
-}
-
-/* Footer Styling */
+/* ===========================================
+   FOOTER
+   =========================================== */
 footer {
-    background-color: #1a237e;
-    color: #ffb300;
-    padding: 1rem 0;
-    font-weight: bold;
-    text-align: center;
-    border-radius: 30px;
-    margin: 10px;
+  text-align: center;
+  background-color: rgba(26, 35, 126, 0.85);
+  color: #ffd369;
+  font-weight: bold;
+  font-size: 1rem;
 }
 
-/* 📱 Responsive for small screens */
+/* ===========================================
+   RESPONSIVE ADJUSTMENT FOR SMALL SCREENS
+   =========================================== */
 @media (max-width: 600px) {
-    form {
-        padding: 15px;
-    }
+  .container {
+    width: 95%;
+    max-width: 100%;
+    padding: 10px;
+  }
 
-    .form-control input,
-    .form-control select,
-    .form-control textarea {
-        font-size: 0.95rem;
-    }
+  header, form, footer {
+    padding: 15px;
+    font-size: 0.95rem;
+  }
 
-    button {
-        width: 100%;
-    }
+  input, select, textarea, button {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  legend {
+    font-size: 1rem;
+  }
+
+  label {
+    font-size: 0.95rem;
+  }
 }
